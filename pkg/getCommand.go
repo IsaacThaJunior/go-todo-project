@@ -1,0 +1,26 @@
+package pkg
+
+import (
+	"github.com/isaacthajunior/todo-cli/internal/config"
+)
+
+type cliCommand struct {
+	name        string
+	description string
+	Execute     func(*config.Config, []string) error
+}
+
+func GetCommand() map[string]cliCommand {
+	return map[string]cliCommand{
+		"exit": {
+			name:        "Exit",
+			description: "Exit the application",
+			Execute:     handlerExit,
+		},
+		"help": {
+			name:        "Help",
+			description: "See the available commands",
+			Execute:     handlerHelp,
+		},
+	}
+}
