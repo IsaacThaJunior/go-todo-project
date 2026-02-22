@@ -3,12 +3,12 @@ package config
 import "time"
 
 type Config struct {
-	TodoDex map[string]Todo
-	Nextid  string
+	TodoDex map[int]Todo
+	Nextid  int
 }
 
 type Todo struct {
-	ID        string
+	ID        int
 	Title     string
 	CreatedAt time.Time
 	Completed bool
