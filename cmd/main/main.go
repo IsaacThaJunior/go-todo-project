@@ -17,6 +17,7 @@ func main() {
 
 	cfg := &config.Config{
 		TodoDex: make(map[string]config.Todo),
+		Nextid:  "1",
 	}
 
 	if err != nil {

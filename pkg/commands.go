@@ -4,10 +4,9 @@ import (
 	"fmt"
 	"os"
 	"strings"
-	"time"
 
 	"github.com/isaacthajunior/todo-cli/internal/config"
-	"github.com/rs/xid"
+	"github.com/olekukonko/tablewriter"
 )
 
 func handlerExit(cfg *config.Config, input []string) error {
@@ -33,15 +32,28 @@ func handlerAdd(cfg *config.Config, input []string) error {
 
 	nameOfTodo := strings.Join(input[1:], " ")
 	todo := NewTodo(nameOfTodo)
+	fmt.Println(todo)
 	cfg.TodoDex[todo.ID] = todo
 	return nil
 }
 
-func NewTodo(title string) config.Todo {
-	return config.Todo{
-		ID:        xid.New().String(),
-		Title:     title,
-		CreatedAt: time.Now().UTC(),
-		Completed: false,
+func handlerList(cfg *config.Config, input []string) error {
+	if len(cfg.TodoDex) == 0 {
+		fmt.Println("No Todos available. Add a todo to see it")
+		return nil
 	}
+	table := tablewriter.NewWriter(os.Stdout)
+
+	table.Header([]string{"#", "Title", "Created"})
+	for i, val := range cfg.TodoDex {
+		table.Append([]string{
+			fmt.Sprintf("%s", i),
+			val.Title,
+			TimeAgo(val.CreatedAt),
+		})
+	}
+	table.Render()
+	return nil
 }
+
+

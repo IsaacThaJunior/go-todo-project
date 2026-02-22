@@ -27,5 +27,10 @@ func GetCommand() map[string]cliCommand {
 			description: "Creates a new todo",
 			Execute:     handlerAdd,
 		},
+		"list": {
+			name:        "List",
+			description: "Lists all Todos",
+			Execute:     handlerList,
+		},
 	}
 }

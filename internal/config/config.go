@@ -4,6 +4,7 @@ import "time"
 
 type Config struct {
 	TodoDex map[string]Todo
+	Nextid  string
 }
 
 type Todo struct {
