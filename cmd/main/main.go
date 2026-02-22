@@ -4,9 +4,10 @@ import (
 	"fmt"
 
 	"github.com/chzyer/readline"
-	"github.com/isaacthajunior/todo-cli/internal/config"
 	"github.com/isaacthajunior/todo-cli/pkg"
 )
+
+const todoFile = "Todo.json"
 
 func main() {
 	fmt.Println("Hello from the TODO CLI")
@@ -15,15 +16,16 @@ func main() {
 		InterruptPrompt: "^C",
 	})
 
-	cfg := &config.Config{
-		TodoDex: make(map[int]config.Todo),
-		Nextid:  1,
-	}
-
 	if err != nil {
 		panic(err)
 	}
 	defer rl.Close()
+
+	cfg, err := pkg.ReadDataFromJson(todoFile)
+
+	if err != nil {
+		fmt.Println("Error loading Pokedex:", err)
+	}
 
 	// An Infinite Loop that runs and listens to user input (REPL)
 	for {

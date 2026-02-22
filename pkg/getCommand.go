@@ -37,5 +37,10 @@ func GetCommand() map[string]cliCommand {
 			description: "Marks a Todo as complete",
 			Execute:     handlerComplete,
 		},
+		"delete": {
+			name:        "Delete",
+			description: "Deletes a Todo",
+			Execute:     handlerDelete,
+		},
 	}
 }

@@ -1,0 +1,23 @@
+{
+   "TodoDex": {
+      "1": {
+         "ID": 1,
+         "Title": "omoh",
+         "CreatedAt": "2026-02-22T12:09:39.168017Z",
+         "Completed": false
+      },
+      "2": {
+         "ID": 2,
+         "Title": "we go again",
+         "CreatedAt": "2026-02-22T12:10:19.443524Z",
+         "Completed": false
+      },
+      "3": {
+         "ID": 3,
+         "Title": "fine bou",
+         "CreatedAt": "2026-02-22T12:10:45.736491Z",
+         "Completed": false
+      }
+   },
+   "Nextid": 4
+}

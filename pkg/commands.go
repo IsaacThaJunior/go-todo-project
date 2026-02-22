@@ -18,7 +18,7 @@ func handlerExit(cfg *config.Config, input []string) error {
 }
 
 func handlerHelp(cfg *config.Config, input []string) error {
-	fmt.Println("Welcome to the Pokedex!")
+	fmt.Println("Welcome to the Todo CLI!")
 	fmt.Println("Usage:")
 
 	for _, cmd := range GetCommand() {
@@ -42,6 +42,11 @@ func handlerAdd(cfg *config.Config, input []string) error {
 	fmt.Println(todo)
 	cfg.TodoDex[todo.ID] = todo
 	cfg.Nextid++
+	err := SaveTodoToJson(cfg)
+	if err != nil {
+		fmt.Println("An error occured")
+		return nil
+	}
 	return nil
 }
 
@@ -67,15 +72,13 @@ func handlerList(cfg *config.Config, input []string) error {
 
 func handlerComplete(cfg *config.Config, input []string) error {
 	if len(input) < 2 {
-		return fmt.Errorf("please provide a todo title")
+		return fmt.Errorf("please provide a todo id")
 	}
 
 	id, err := strconv.Atoi(input[1])
 	if err != nil {
 		return fmt.Errorf("invalid ID")
 	}
-
-	fmt.Println(id)
 
 	todo, exists := cfg.TodoDex[id]
 	if !exists {
@@ -90,6 +93,26 @@ func handlerComplete(cfg *config.Config, input []string) error {
 	todo.Completed = true
 
 	cfg.TodoDex[id] = todo
+	SaveTodoToJson(cfg)
 
+	return nil
+}
+
+func handlerDelete(cfg *config.Config, input []string) error {
+	if len(input) < 2 {
+		return fmt.Errorf("please provide a todo id")
+	}
+
+	id, err := strconv.Atoi(input[1])
+	if err != nil {
+		return fmt.Errorf("invalid ID")
+	}
+
+	_, exists := cfg.TodoDex[id]
+	if !exists {
+		return fmt.Errorf("todo with ID %d not found", id)
+	}
+	delete(cfg.TodoDex, id)
+	SaveTodoToJson(cfg)
 	return nil
 }
